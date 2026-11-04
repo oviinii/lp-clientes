@@ -14,7 +14,7 @@ const inclui = [
 ];
 
 const dias = [
-  { dia: 'Segunda-feira, 14/12', horario: 'das 9h às 17h' },
+  { dia: 'Segunda-feira, 14/12 ', horario: 'das 9h às 17h' },
   { dia: 'Terça-feira, 15/12', horario: 'das 9h às 12h' },
 ];
 
