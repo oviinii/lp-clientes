@@ -14,8 +14,8 @@ const inclui = [
 ];
 
 const dias = [
-  { dia: 'Sábado, 7/11', horario: 'das 9h às 17h' },
-  { dia: 'Domingo, 8/11', horario: 'das 9h às 12h' },
+  { dia: 'Segunda-feira, 14/12', horario: 'das 9h às 17h' },
+  { dia: 'Terça-feira, 15/12', horario: 'das 9h às 12h' },
 ];
 
 export function SalesAgenda() {
