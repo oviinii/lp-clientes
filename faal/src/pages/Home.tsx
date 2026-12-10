@@ -28,8 +28,8 @@ function HeroSlider() {
   }, [])
   return (
     <section className="relative overflow-hidden bg-navy" aria-label="Destaques da Faal">
-      <div className="relative aspect-[4/3] w-full sm:aspect-[16/7] lg:aspect-[21/8]">
-        {/* Slide 1 */}
+      <div className="relative aspect-[3/4] w-full sm:aspect-[16/10] lg:aspect-[21/8]">
+        {/* Slide 1 — banner principal com texto em HTML sobreposto (como no site antigo) */}
         <div
           className={`absolute inset-0 transition-opacity duration-700 ${slide === 0 ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
           aria-hidden={slide !== 0}
@@ -37,10 +37,42 @@ function HeroSlider() {
           <img
             src={BANNER_PRINCIPAL}
             alt="Alunos da Faal — banner principal"
-            className="h-full w-full object-cover object-[22%_center] sm:object-center"
+            className="h-full w-full object-cover object-[10%_center] sm:object-center"
           />
+          <div className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-navy/85 via-navy/45 to-transparent sm:hidden" />
+          <div className="absolute inset-x-0 bottom-10 px-5 text-center sm:inset-x-auto sm:bottom-auto sm:right-[5%] sm:top-1/2 sm:w-[52%] sm:-translate-y-1/2 sm:px-0 lg:w-[46%]">
+            <p className="text-[1.65rem] font-black uppercase leading-[0.98] tracking-tight text-sun [text-shadow:0_3px_14px_rgba(0,0,0,0.45)] sm:text-[clamp(2.5rem,7vw,6.75rem)]">
+              Vestibular
+            </p>
+            <p className="text-[1.65rem] font-black uppercase leading-[0.98] tracking-tight [text-shadow:0_3px_14px_rgba(0,0,0,0.45)] sm:text-[clamp(2.5rem,7vw,6.75rem)]">
+              <span className="text-white">Faal</span> <span className="text-sun">2027</span>
+            </p>
+            <a
+              href={href('vestibular')}
+              className="mt-2 inline-block bg-sun px-5 py-1.5 text-sm font-black uppercase text-navy shadow-lg transition hover:bg-white sm:mt-4 sm:px-10 sm:py-2.5 sm:text-2xl lg:text-3xl"
+            >
+              Inscreva-se!
+            </a>
+            <div className="mx-auto mt-2 w-fit text-left sm:mt-6">
+              <div className="relative inline-block rounded-2xl bg-white px-4 py-1.5 shadow-lg sm:px-7 sm:py-3">
+                <span className="absolute -left-3 top-1/2 grid h-6 w-6 -translate-y-1/2 place-items-center rounded-md bg-sun text-base font-black text-navy sm:-left-4 sm:h-9 sm:w-9 sm:text-2xl">
+                  +
+                </span>
+                <span className="block text-base font-extrabold leading-[1.05] text-navy sm:text-3xl lg:text-4xl">
+                  Graduação
+                  <br />
+                  Presencial
+                </span>
+              </div>
+              <p className="mt-1.5 text-[13px] leading-snug text-white [text-shadow:0_2px_10px_rgba(0,0,0,0.6)] sm:mt-3 sm:text-xl lg:text-2xl">
+                Aqui você <strong className="font-extrabold">pratica</strong>,
+                <br />
+                aqui você <strong className="font-extrabold">aprende</strong>.
+              </p>
+            </div>
+          </div>
         </div>
-        {/* Slide 2 */}
+        {/* Slide 2 — BG + pessoas, texto em HTML a partir da metade da largura */}
         <div
           className={`absolute inset-0 transition-opacity duration-700 ${slide === 1 ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
           aria-hidden={slide !== 1}
@@ -50,36 +82,24 @@ function HeroSlider() {
             alt=""
             className="absolute inset-0 h-full w-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-navy/70 via-navy/20 to-transparent" />
           <img
             src={SLIDER2_PESSOAS}
             alt="Alunos da Faal"
-            className="absolute bottom-0 right-0 h-full w-auto object-contain object-bottom"
+            className="absolute bottom-0 left-1/2 h-[58%] w-auto -translate-x-1/2 object-contain object-bottom sm:left-[26%] sm:h-[52%] sm:translate-x-0 lg:left-[27%] lg:h-[54%]"
           />
-          <div className="absolute inset-y-0 left-0 flex max-w-xl flex-col justify-center pl-14 pr-6 text-white sm:px-12">
-            <p className="font-display text-3xl font-bold leading-tight sm:text-5xl">
-              Aqui você pratica,
-              <br />
-              aqui você <span className="text-sun">aprende</span>.
+          <div className="absolute inset-x-0 top-6 px-5 text-center sm:inset-x-auto sm:left-[52%] sm:top-[15%] sm:px-0 sm:text-left">
+            <p className="text-[clamp(2rem,5.5vw,4rem)] font-black uppercase leading-[1.02] tracking-tight text-white [text-shadow:0_3px_14px_rgba(0,0,0,0.5)]">
+              Vestibular
             </p>
-            <p className="mt-3 hidden max-w-md text-white/85 sm:block">
-              Graduação presencial em Gestão, Negócios, Design e Artes — com teoria na sala
-              e prática desde o primeiro semestre.
+            <p className="text-[clamp(2rem,5.5vw,4rem)] font-black uppercase leading-[1.02] tracking-tight text-sun [text-shadow:0_3px_14px_rgba(0,0,0,0.5)]">
+              2027
             </p>
-            <div className="mt-6 hidden flex-wrap gap-3 sm:flex">
-              <a
-                href={href('vestibular')}
-                className="rounded-full bg-sun px-6 py-3 font-bold text-navy transition hover:bg-white"
-              >
-                Vestibular 2027
-              </a>
-              <a
-                href={href('graduacao')}
-                className="rounded-full border-2 border-white px-6 py-3 font-semibold text-white transition hover:bg-white hover:text-navy"
-              >
-                Conhecer os cursos
-              </a>
-            </div>
+            <a
+              href={href('vestibular')}
+              className="mt-4 inline-block rounded bg-sun px-6 py-3 text-base font-black uppercase text-navy shadow-lg transition hover:bg-white sm:mt-8 sm:px-8 sm:text-lg lg:text-xl"
+            >
+              Inscreva-se aqui
+            </a>
           </div>
         </div>
       </div>
