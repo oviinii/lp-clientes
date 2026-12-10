@@ -1,15 +1,18 @@
 @import 'tailwindcss';
 
+/* Paleta do site antigo da FAAL (faal.com.br) */
 @theme {
   --font-display: 'Fraunces', Georgia, serif;
   --font-sans: 'Inter', system-ui, sans-serif;
 
-  --color-ink: #14123a;
-  --color-ink-2: #2b2478;
-  --color-coral: #ff5a4e;
-  --color-coral-dark: #e64438;
-  --color-cream: #faf6ef;
-  --color-sun: #ffc857;
+  --color-navy: #002b4a;
+  --color-ink: #002b4a;
+  --color-royal: #222f95;
+  --color-ink-2: #222f95;
+  --color-sun: #fbcb05;
+  --color-sky: #009bdb;
+  --color-zap: #0dc152;
+  --color-mist: #f3f3f3;
 
   --animate-fade-up: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-fade-up-late: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
@@ -38,16 +41,16 @@ body,
 
 body {
   margin: 0;
-  background: var(--color-cream);
-  color: var(--color-ink);
+  background: #ffffff;
+  color: var(--color-navy);
   font-family: var(--font-sans);
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: var(--color-coral);
-  color: #fff;
+  background: var(--color-sun);
+  color: var(--color-navy);
 }
 
 input,
@@ -60,7 +63,7 @@ input:focus,
 select:focus,
 textarea:focus {
   outline: none;
-  border-color: var(--color-coral) !important;
+  border-color: var(--color-sky) !important;
 }
 
 details > summary::-webkit-details-marker {

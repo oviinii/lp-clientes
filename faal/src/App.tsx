@@ -8,20 +8,54 @@ import Extension from './pages/Extension'
 import Vestibular from './pages/Vestibular'
 import Contact from './pages/Contact'
 import Diploma from './pages/Diploma'
+import Cpa from './pages/Cpa'
+import Privacy from './pages/Privacy'
+import { GradDetail, PostDetail, ExtensionDetail } from './pages/CourseDetail'
+import { EXTENSION_COURSES, GRAD_COURSES, POST_COURSES } from './data/courses'
 
 export default function App() {
   const route = useHashRoute()
 
-  return (
-    <Layout route={route}>
-      {route === 'inicio' && <Home />}
-      {route === 'a-faculdade' && <About />}
-      {route === 'graduacao' && <Graduation />}
-      {route === 'pos-graduacao' && <PostGrad />}
-      {route === 'extensao' && <Extension />}
-      {route === 'vestibular' && <Vestibular />}
-      {route === 'contato' && <Contact />}
-      {route === 'consulta-de-diploma' && <Diploma />}
-    </Layout>
-  )
+  let content: React.ReactNode
+  switch (route.section) {
+    case 'a-faculdade':
+      content = <About />
+      break
+    case 'graduacao': {
+      const course = route.slug ? GRAD_COURSES.find((c) => c.slug === route.slug) : undefined
+      content = course ? <GradDetail course={course} /> : <Graduation />
+      break
+    }
+    case 'pos-graduacao': {
+      const course = route.slug ? POST_COURSES.find((c) => c.slug === route.slug) : undefined
+      content = course ? <PostDetail course={course} /> : <PostGrad />
+      break
+    }
+    case 'extensao': {
+      const course = route.slug
+        ? EXTENSION_COURSES.find((c) => c.slug === route.slug)
+        : undefined
+      content = course ? <ExtensionDetail course={course} /> : <Extension />
+      break
+    }
+    case 'vestibular':
+      content = <Vestibular />
+      break
+    case 'contato':
+      content = <Contact />
+      break
+    case 'consulta-de-diploma':
+      content = <Diploma />
+      break
+    case 'cpa':
+      content = <Cpa />
+      break
+    case 'politica-de-privacidade':
+      content = <Privacy />
+      break
+    default:
+      content = <Home />
+  }
+
+  return <Layout section={route.section}>{content}</Layout>
 }

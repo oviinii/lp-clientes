@@ -1,19 +1,44 @@
 # Faal — Faculdade de Administração e Artes de Limeira
 
-Site institucional construído a partir do design compartilhado no UX Pilot
-(https://uxpilot.ai/s/2df03c40781df3b01ee4993c2063eccc) — 8 telas:
+Site a partir do redesign (UX Pilot) com as cores, imagens e páginas reais do
+site antigo (faal.com.br).
 
-- `#/` Início
-- `#/a-faculdade` A Faculdade
-- `#/graduacao` Graduação (filtro por área funcional)
-- `#/pos-graduacao` Pós-Graduação
-- `#/extensao` Extensão
-- `#/vestibular` Vestibular 2027 (formulário → WhatsApp)
-- `#/contato` Contato (formulário → WhatsApp)
-- `#/consulta-de-diploma` Consulta de Diploma
+## Paleta (site antigo)
 
-Stack: Vite + React + TypeScript + Tailwind CSS v4. Navegação multi-página via
-hash routing (`src/lib/router.ts`), sem dependência extra de router.
+- Azul-marinho `#002B4A` — títulos, rodapé, botões principais
+- Azul royal `#222F95` — links de menu, destaques, rótulos
+- Amarelo `#FBCB05` — botão de inscrição (Vestibular 2027), chamadas
+- Azul `#009BDB` — botão de formulário
+- Verde `#0DC152` — WhatsApp
+- Fundo branco / `#F3F3F3` nas seções alternadas
+
+## Rotas (hash routing)
+
+Institucionais: `#/` · `#/a-faculdade` (história completa, Portaria MEC
+1.688/2001, missão/visão/valores, objetivos I–XI, corpo dirigente e ouvidoria
+com formulário + regulamento em PDF) · `#/cpa` · `#/politica-de-privacidade` ·
+`#/consulta-de-diploma` (links para os sistemas antigos de diplomas digitais/
+físicos) · `#/vestibular` · `#/contato` (mapa embed)
+
+Listagens: `#/graduacao` · `#/pos-graduacao` · `#/extensao`
+(filtro por área na Graduação; cards com as imagens reais de cada curso)
+
+Detalhes dos cursos (textos, atos legais, grade/conteúdo programático e vídeos
+extraídos das páginas antigas — ver `src/data/courses.ts`):
+
+- `#/cursos/<slug>` — 8 graduações (caixa período/duração/tipo/ato legal,
+  botão Grade Curricular, vídeo do YouTube, Sobre/Objetivos/Metodologia/
+  Mercado/Estágio conforme a página antiga)
+- `#/pos-graduacao/<slug>` — Marketing Digital, MBA Empresarial,
+  Psicologia Organizacional
+- `#/extensao/<slug>` — Auriculoterapia, Reiki, Atendimento que Vende,
+  Vendas de Alta Performance, Excel Básico, Excel Avançado, Libras, SketchUp
+  (flyer, Sobre, Para quem é, certificado, conteúdo programático por encontro
+  e formulário de interesse)
+
+Cards das listagens e da home linkam para as páginas individuais.
+Formulários (contato, interesse, vestibular, ouvidoria e rodapé) abrem o
+WhatsApp de matrículas `(19) 97422-8124` com a mensagem pronta.
 
 ## Desenvolvimento
 
@@ -30,15 +55,20 @@ npm run build
 
 Projeto Vercel próprio com **Root Directory = `faal/`** (Framework: Vite).
 
-## Integrações pendentes
+## Observações de conteúdo
 
-- **Consulta de Diploma:** hoje valida formato de CPF/registro e retorna
-  “não localizado” (nenhum dado inventado no front). Ligar ao endpoint real da
-  secretaria em `src/pages/Diploma.tsx` (marcado com `TODO`).
-- **Formulários** de Vestibular e Contato montam a mensagem e abrem o WhatsApp
-  de matrículas `(19) 97422-8124` (`src/data/content.ts` → `whatsappLink`).
-  Para receber por e-mail/CRM, trocar o `window.open` dos handlers por uma
-  chamada à API.
-- Endereço completo, e-mail institucional e redes sociais ainda não constam
-  no design — adicionar em `src/components/Layout.tsx` (footer) quando a
-  Faal fornecer.
+- As imagens são servidas direto de `faal.com.br/wp-content/uploads/…`
+  (URLs exatas do site antigo). Os flyers de Excel Básico/Avançado, Libras e
+  SketchUp — sem link na relação enviada — são os arquivos originais das
+  próprias páginas antigas desses cursos.
+- A página antiga `/cpa/` exibia o conteúdo de “A Faculdade” (com shortcodes
+  vazando na tela e lorem ipsum nos cards de equipe). A página `#/cpa`
+  reproduz os textos institucionais reais publicados ali (história/missão/
+  visão/valores/corpo dirigente), **sem inventar** composição da CPA,
+  documentos ou fotos.
+- Ouvidoria: a página antiga `/a-faculdade/` assina a Profª. Kênia Sousa
+  Silva Lyra; a cópia antiga de `/cpa/` assina a Profª. Gilmara Ragazzo.
+  Exibimos a Profª. Gilmara Ragazzo, conforme instrução do cliente.
+- Design de Moda: a página antiga indica **2,5 anos, Tecnólogo, Portaria
+  SeRES nº 36/2017** (o resumo enviado dizia 4 anos/Bacharelado/Portaria
+  267/2017, que são os dados do Design Gráfico). Prevaleceu a página antiga.

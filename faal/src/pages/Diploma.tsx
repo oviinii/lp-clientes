@@ -1,154 +1,104 @@
-import { useState, type FormEvent } from 'react'
-import { BadgeCheck, IdCard, MessageCircle, Search, ShieldCheck } from 'lucide-react'
-import { WHATSAPP_DISPLAY, whatsappLink } from '../data/content'
-
-const inputClass =
-  'mt-1 w-full rounded-xl border border-ink/20 bg-white px-4 py-3 focus:border-coral'
-
-type Result =
-  | { kind: 'idle' }
-  | { kind: 'not-found'; registro: string }
-  | { kind: 'error'; message: string }
-
-function maskCpf(value: string): string {
-  const digits = value.replace(/\D/g, '').slice(0, 11)
-  return digits
-    .replace(/(\d{3})(\d)/, '$1.$2')
-    .replace(/(\d{3})(\d)/, '$1.$2')
-    .replace(/(\d{3})(\d{1,2})$/, '$1-$2')
-}
+import { BadgeCheck, Clock, ExternalLink, FileText, MapPin, Phone, ShieldCheck } from 'lucide-react'
+import {
+  ADDRESS,
+  DIPLOMA_DIGITAL_URL,
+  DIPLOMA_FISICO_URL,
+  PHONE_DISPLAY,
+} from '../data/content'
+import { Eyebrow } from '../components/Layout'
 
 export default function Diploma() {
-  const [cpf, setCpf] = useState('')
-  const [resultado, setResultado] = useState<Result>({ kind: 'idle' })
-
-  function onSubmit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault()
-    const data = new FormData(e.currentTarget)
-    const registro = String(data.get('registro') ?? '').trim()
-    const digits = cpf.replace(/\D/g, '')
-    if (digits.length !== 11) {
-      setResultado({
-        kind: 'error',
-        message: 'Informe um CPF válido com 11 dígitos para consultar.',
-      })
-      return
-    }
-    if (!registro) {
-      setResultado({
-        kind: 'error',
-        message: 'Informe o número de registro do diploma.',
-      })
-      return
-    }
-    // TODO: ligar ao endpoint real de validação de diplomas da secretaria.
-    // Enquanto não há backend, a consulta retorna "não localizado" para dados
-    // não cadastrados localmente — nenhum diploma é inventado no front.
-    setResultado({ kind: 'not-found', registro })
-  }
-
   return (
-    <section className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-16 lg:grid-cols-2">
-      <div className="animate-fade-up">
-        <span className="inline-flex items-center gap-2 rounded-full bg-sun/50 px-4 py-2 text-xs font-semibold">
-          <BadgeCheck className="h-4 w-4" />
-          Validação de diplomas
-        </span>
-        <h1 className="mt-6 font-display text-5xl font-bold leading-[1.05] md:text-6xl">
-          Consulta de Diploma
-        </h1>
-        <p className="mt-5 max-w-lg text-lg text-ink/70">
-          Confira a autenticidade de um diploma emitido pela Faal informando os dados do
-          egresso.
-        </p>
-        <div className="mt-8 space-y-4 text-sm">
-          <p className="flex gap-3">
-            <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-coral" />
-            Consulta pública e segura.
-          </p>
-          <p className="flex gap-3">
-            <IdCard className="mt-0.5 h-5 w-5 shrink-0 text-coral" />
-            Informe o CPF e o número de registro.
-          </p>
-          <p className="flex gap-3">
-            <MessageCircle className="mt-0.5 h-5 w-5 shrink-0 text-coral" />
-            <span>
-              Dúvidas? Fale com a secretaria:{' '}
-              <a
-                href={whatsappLink('Olá! Preciso de ajuda com a consulta de diploma da Faal.')}
-                target="_blank"
-                rel="noreferrer"
-                className="font-semibold text-coral hover:text-ink"
-              >
-                {WHATSAPP_DISPLAY}
-              </a>
-            </span>
+    <>
+      <section className="mx-auto max-w-7xl px-5 py-16">
+        <div className="animate-fade-up max-w-3xl">
+          <span className="inline-flex items-center gap-2 rounded-full bg-sun/50 px-4 py-2 text-xs font-bold text-navy">
+            <BadgeCheck className="h-4 w-4" />
+            Validação de diplomas
+          </span>
+          <h1 className="mt-6 font-display text-5xl font-bold leading-[1.05] text-navy md:text-6xl">
+            Consulta de Diploma
+          </h1>
+          <p className="mt-5 text-lg text-navy/70">
+            Confira a autenticidade de um diploma emitido pela Faal nos sistemas oficiais de
+            consulta pública, conforme o ano de emissão.
           </p>
         </div>
-      </div>
 
-      <div className="animate-fade-up-late rounded-[2rem] bg-white p-8 shadow-xl md:p-10">
-        <form id="form-diploma" onSubmit={onSubmit} className="space-y-5" noValidate>
-          <h2 className="font-display text-2xl font-bold">Buscar diploma</h2>
-          <label className="block text-sm font-medium">
-            CPF
-            <input
-              name="cpf"
-              type="text"
-              inputMode="numeric"
-              autoComplete="off"
-              placeholder="000.000.000-00"
-              value={cpf}
-              onChange={(e) => setCpf(maskCpf(e.target.value))}
-              className={inputClass}
-            />
-          </label>
-          <label className="block text-sm font-medium">
-            Número de registro
-            <input
-              name="registro"
-              type="text"
-              autoComplete="off"
-              placeholder="Ex.: 123456"
-              className={inputClass}
-            />
-          </label>
-          <button
-            type="submit"
-            className="w-full rounded-full bg-coral py-4 font-semibold text-white transition hover:bg-ink"
-          >
-            <Search className="mr-2 inline h-5 w-5" />
-            Consultar
-          </button>
-        </form>
+        <div className="mt-8 flex gap-4 rounded-3xl border-2 border-sun bg-sun/20 p-6 text-navy">
+          <ShieldCheck className="h-8 w-8 shrink-0 text-royal" />
+          <p className="leading-relaxed">
+            <strong>Atenção:</strong> Para retirar o diploma físico registrado comparecer
+            pessoalmente na Secretaria, portando cédula de identidade ou outro documento com
+            foto. A retirada de diplomas por terceiros só é autorizada mediante procuração.
+          </p>
+        </div>
 
-        {resultado.kind === 'idle' && (
-          <div className="mt-6 rounded-2xl border-2 border-dashed border-ink/20 p-5 text-center text-sm text-ink/60">
-            O resultado da consulta aparecerá aqui.
-          </div>
-        )}
-        {resultado.kind === 'error' && (
-          <div
-            role="alert"
-            className="mt-6 rounded-2xl border-2 border-coral/40 bg-coral/10 p-5 text-center text-sm font-medium text-ink"
+        <div className="mt-10 grid gap-6 md:grid-cols-2">
+          <a
+            href={DIPLOMA_DIGITAL_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="group rounded-[2rem] bg-navy p-10 text-white transition hover:bg-royal"
           >
-            {resultado.message}
-          </div>
-        )}
-        {resultado.kind === 'not-found' && (
-          <div
-            role="status"
-            className="mt-6 rounded-2xl border-2 border-sun bg-sun/30 p-5 text-center text-sm text-ink"
-          >
-            <p className="font-semibold">Nenhum diploma localizado</p>
-            <p className="mt-1 text-ink/70">
-              Não encontramos um registro <strong>{resultado.registro}</strong> para o CPF
-              informado. Confira os dados ou confirme com a secretaria pelo WhatsApp{' '}
-              {WHATSAPP_DISPLAY}.
+            <FileText className="h-10 w-10 text-sun" />
+            <h2 className="mt-5 font-display text-2xl font-bold md:text-3xl">
+              Diplomas Digitais emitidos a partir de 2024
+            </h2>
+            <p className="mt-3 text-white/80">
+              Acesse o sistema de consulta pública de diplomas digitais.
             </p>
-          </div>
-        )}
-      </div>
-    </section>
+            <span className="mt-6 inline-flex items-center gap-2 font-bold text-sun">
+              Consultar diploma digital <ExternalLink className="h-4 w-4" />
+            </span>
+          </a>
+          <a
+            href={DIPLOMA_FISICO_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="group rounded-[2rem] bg-royal p-10 text-white transition hover:bg-navy"
+          >
+            <BadgeCheck className="h-10 w-10 text-sun" />
+            <h2 className="mt-5 font-display text-2xl font-bold md:text-3xl">
+              Diplomas Físicos emitidos até 2023
+            </h2>
+            <p className="mt-3 text-white/80">
+              Acesse o sistema de consulta pública de diplomas físicos por CPF.
+            </p>
+            <span className="mt-6 inline-flex items-center gap-2 font-bold text-sun">
+              Consultar diploma físico <ExternalLink className="h-4 w-4" />
+            </span>
+          </a>
+        </div>
+
+        <div className="mt-10 grid gap-6 rounded-3xl bg-mist p-8 text-navy/80 md:grid-cols-3">
+          <p className="flex gap-3">
+            <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-royal" />
+            <span>{ADDRESS}, Limeira, SP</span>
+          </p>
+          <p className="flex gap-3">
+            <Clock className="mt-0.5 h-5 w-5 shrink-0 text-royal" />
+            <span>Horário: de segunda à sexta-feira, das 14h às 20h</span>
+          </p>
+          <p className="flex gap-3">
+            <Phone className="mt-0.5 h-5 w-5 shrink-0 text-royal" />
+            <a href="tel:+551934443240" className="font-semibold text-royal hover:text-navy">
+              {PHONE_DISPLAY}
+            </a>
+          </p>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-5 pb-24">
+        <Eyebrow>Secretaria</Eyebrow>
+        <h2 className="mt-3 font-display text-3xl font-bold text-navy">
+          Precisa de ajuda com a consulta?
+        </h2>
+        <p className="mt-4 max-w-2xl text-navy/70">
+          Em caso de dúvidas sobre a autenticidade ou a retirada do seu diploma, fale com a
+          secretaria pelo telefone {PHONE_DISPLAY}.
+        </p>
+      </section>
+    </>
   )
 }
