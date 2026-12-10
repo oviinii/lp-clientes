@@ -10,6 +10,7 @@ lp-clientes/                    # branch main
 ├── bella-beauty/               # LP em produção
 ├── congresso-multidimensional/ # LP em produção
 ├── diego-guimaraes/            # LP em produção
+├── faal/                       # Site Faal (a publicar — ver faal/README.md)
 ├── iyalinda/                   # LP em produção
 ├── kbza-marketing-de-resultado/# LP em produção (HTML estático)
 ├── lp-ifakorede/               # LP em produção
