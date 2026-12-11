@@ -2,7 +2,7 @@
 
 /* Paleta do site antigo da FAAL (faal.com.br) */
 @theme {
-  --font-display: 'Fraunces', Georgia, serif;
+  --font-display: 'Inter', system-ui, sans-serif;
   --font-sans: 'Inter', system-ui, sans-serif;
 
   --color-navy: #002b4a;
