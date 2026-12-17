@@ -18,3 +18,11 @@ local.db
 *.CR2
 imagens-referencia/
 Manual de marca.pdf
+
+# Criativos e material de trabalho da LP Semana (pesados) - local, nunca versionado
+lp-semana-da-nova-consciencia/Criativos-campanha/
+lp-semana-da-nova-consciencia/ajustes-com-imagens/
+lp-semana-da-nova-consciencia/depoimentos-originais/
+lp-semana-da-nova-consciencia/*.docx
+lp-semana-da-nova-consciencia/Marido.png
+lp-semana-da-nova-consciencia/BLOG - 13.10.png
