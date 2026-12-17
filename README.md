@@ -16,6 +16,7 @@ lp-clientes/                    # branch main
 ├── lp-ifakorede/               # LP em produção
 ├── nona-churrascaria/          # LP em produção
 ├── novo-planeta-tur/           # Site em produção (Next.js)
+├── otica-maca-verde/           # Site 3D Scroll (a publicar)
 └── use-fuelfit/                # LP em produção
 ```
 
