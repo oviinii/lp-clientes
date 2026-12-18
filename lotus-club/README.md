@@ -1,6 +1,14 @@
-# Lotus Club Jiu Jitsu Guaratinguetá — Landing Page
+# Lotus Club Jiu Jitsu Guaratinguetá — Site 3D Scroll
 
-LP institucional da unidade de Guaratinguetá da Lotus Club Jiu Jitsu.
+Site da unidade de Guaratinguetá da Lotus Club Jiu Jitsu, em versão imersiva com scroll 3D
+(substituiu a LP anterior, que continua no histórico do git).
+
+- **Túnel das faixas** (sticky 3D): anéis nas cores das faixas atravessam a câmera no scroll
+- **Flor de lótus 3D** em Three.js que desabrocha conforme o scroll (`src/components/LotusCanvas.tsx`)
+- **Hero com órbitas 3D**, tatame em perspectiva, cards com tilt e marquee de avaliações
+- Paleta preta e branca (cores da equipe); as cores das faixas aparecem só na jornada
+
+Stack: React 19 + Vite + Tailwind v4 + Motion + Lenis + Three.js (react-three-fiber).
 
 ## Rodar
 
@@ -13,9 +21,11 @@ Build: `npm run build` · Lint: `npm run lint`
 
 ## Estrutura
 
-- `src/sections/` — seções da página (Hero, Modalidades, Benefícios, Diferenciais, Professores, Resultados, Depoimentos, Galeria, Local, FAQ, CTA final)
-- `src/components/` — Navbar, Footer, WhatsApp flutuante e Reveal
-- `src/data/content.ts` — todos os textos, links de WhatsApp, endereço, horários, fotos e FAQ
+- `src/sections/` — Hero, BeltJourney (túnel das faixas), Manifesto (lótus 3D), Modalities,
+  Professors, Reviews, Faq, Local, ContactCTA
+- `src/components/` — Navbar, Footer, Marquee, TiltCard, LotusMark, LotusCanvas
+- `src/data/content.ts` — textos, modalidades, professores, avaliações, FAQ, endereço,
+  horários e links de WhatsApp
 - `src/lib/useLenis.ts` — scroll suave
 
 ## Antes de publicar
@@ -30,3 +40,7 @@ Conteúdos que dependem de confirmação com a academia (ver briefing):
 - Endereço do Centro (R. Comendador João Galvão, 99) — hoje o principal exibido é Beira Rio I
 
 Os links de WhatsApp usam `(12) 98806-1233` e mensagens pré-preenchidas por assunto.
+
+## Deploy (Vercel)
+
+Projeto existente da Lotus Club: Root Directory `lotus-club`, Framework **Vite**.

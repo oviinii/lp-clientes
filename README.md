@@ -14,7 +14,7 @@ lp-clientes/                    # branch main
 ├── iyalinda/                   # LP em produção
 ├── kbza-marketing-de-resultado/# LP em produção (HTML estático)
 ├── lp-ifakorede/               # LP em produção
-├── lotus-club-3d/              # Site 3D Scroll da Lotus Club (a publicar)
+├── lotus-club/                # Site 3D Scroll da Lotus Club (a publicar)
 ├── nona-churrascaria/          # LP em produção
 ├── novo-planeta-tur/           # Site em produção (Next.js)
 ├── otica-maca-verde/           # Site 3D Scroll (a publicar)

@@ -1,41 +1,48 @@
+import { MessageCircle } from 'lucide-react'
 import { useLenis } from './lib/useLenis'
 import { Navbar } from './components/Navbar'
 import { Footer } from './components/Footer'
-import { WhatsFloat } from './components/WhatsFloat'
+import { Marquee } from './components/Marquee'
 import { Hero } from './sections/Hero'
-import { Modalidades } from './sections/Modalidades'
-import { Beneficios } from './sections/Beneficios'
-import { Diferenciais } from './sections/Diferenciais'
-import { Professores } from './sections/Professores'
-import { Resultados } from './sections/Resultados'
-import { Depoimentos } from './sections/Depoimentos'
-import { Galeria } from './sections/Galeria'
-import { Local } from './sections/Local'
+import { BeltJourney } from './sections/BeltJourney'
+import { Manifesto } from './sections/Manifesto'
+import { Modalities } from './sections/Modalities'
+import { Professors } from './sections/Professors'
+import { Reviews } from './sections/Reviews'
 import { Faq } from './sections/Faq'
-import { FinalCTA } from './sections/FinalCTA'
+import { Local } from './sections/Local'
+import { ContactCTA } from './sections/ContactCTA'
+import { WA } from './data/content'
 
 function App() {
   useLenis()
 
   return (
     <>
-      <div className="grain" aria-hidden />
+      <div className="grain" aria-hidden="true" />
       <Navbar />
-      <main className="min-h-screen">
+      <main id="main">
         <Hero />
-        <Modalidades />
-        <Beneficios />
-        <Diferenciais />
-        <Professores />
-        <Resultados />
-        <Depoimentos />
-        <Galeria />
-        <Local />
+        <Marquee />
+        <BeltJourney />
+        <Manifesto />
+        <Modalities />
+        <Professors />
+        <Reviews />
         <Faq />
-        <FinalCTA />
+        <Local />
+        <ContactCTA />
       </main>
       <Footer />
-      <WhatsFloat />
+      <a
+        href={WA.experimental}
+        target="_blank"
+        rel="noreferrer noopener"
+        aria-label="Agendar aula experimental no WhatsApp"
+        className="fixed bottom-5 right-5 z-40 inline-flex h-12 w-12 items-center justify-center rounded-full bg-chalk text-ink shadow-lg shadow-chalk/30 transition hover:bg-chalk-bright hover:text-ink"
+      >
+        <MessageCircle size={20} />
+      </a>
     </>
   )
 }
